@@ -1890,11 +1890,6 @@ func TestStringTrimming(t *testing.T) {
 	}
 }
 
-//go:fix inline
-func float64p(v float64) *float64 {
-	return new(v)
-}
-
 func TestShardTopk(t *testing.T) {
 	expr := `topk(
 		10,

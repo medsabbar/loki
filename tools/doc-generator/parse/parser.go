@@ -154,7 +154,7 @@ func config(block *ConfigBlock, cfg any, flags map[uintptr]*flag.Flag, rootBlock
 	}
 
 	for field := range t.Fields() {
-		field := field
+
 		fieldValue := v.FieldByIndex(field.Index)
 
 		// Skip fields explicitly marked as "hidden" in the doc

@@ -147,11 +147,6 @@ func TestQueryFilter_BuildWhereClause(t *testing.T) {
 	}
 }
 
-//go:fix inline
-func boolPtr(b bool) *bool {
-	return new(b)
-}
-
 func TestStatsFilter_BuildStatsWhereClause(t *testing.T) {
 	tests := []struct {
 		name          string

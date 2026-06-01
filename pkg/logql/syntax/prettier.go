@@ -56,7 +56,7 @@ func (e *PipelineExpr) Pretty(level int) string {
 	}
 
 	var s strings.Builder
-	s.WriteString(fmt.Sprintf("%s\n", e.Left.Pretty(level)))
+	fmt.Fprintf(&s, "%s\n", e.Left.Pretty(level))
 	for i, ms := range e.MultiStages {
 		s.WriteString(ms.Pretty(level + 1))
 		//NOTE: Needed because, we tend to format multiple stage in pipeline as each stage in single line
@@ -158,12 +158,12 @@ func (e *UnwrapExpr) Pretty(level int) string {
 	s.WriteString(Indent(level))
 
 	if e.Operation != "" {
-		s.WriteString(fmt.Sprintf("%s %s %s(%s)", OpPipe, OpUnwrap, e.Operation, e.Identifier))
+		fmt.Fprintf(&s, "%s %s %s(%s)", OpPipe, OpUnwrap, e.Operation, e.Identifier)
 	} else {
-		s.WriteString(fmt.Sprintf("%s %s %s", OpPipe, OpUnwrap, e.Identifier))
+		fmt.Fprintf(&s, "%s %s %s", OpPipe, OpUnwrap, e.Identifier)
 	}
 	for _, f := range e.PostFilters {
-		s.WriteString(fmt.Sprintf("\n%s%s %s", Indent(level), OpPipe, f))
+		fmt.Fprintf(&s, "\n%s%s %s", Indent(level), OpPipe, f)
 	}
 	return s.String()
 }

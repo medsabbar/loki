@@ -421,11 +421,6 @@ func Test_dropStage_Process(t *testing.T) {
 	}
 }
 
-//go:fix inline
-func ptrFromString(str string) *string {
-	return new(str)
-}
-
 // TestDropPipeline is used to verify we properly parse the yaml config and create a working pipeline
 func TestDropPipeline(t *testing.T) {
 	registry := prometheus.NewRegistry()

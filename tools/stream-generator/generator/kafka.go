@@ -69,7 +69,7 @@ func (s *Generator) sendStreamMetadata(ctx context.Context, tenant string, batch
 			reasonCounts[reason]++
 		}
 		for reason, count := range reasonCounts {
-			results.WriteString(fmt.Sprintf("%s: %d, ", reason, count))
+			fmt.Fprintf(&results, "%s: %d, ", reason, count)
 		}
 
 		level.Info(s.logger).Log("msg", "Stream exceeds limits", "tenant", tenant, "batch_size", batchSize, "rejected", results.String())

@@ -342,18 +342,6 @@ func (s *Service) GetStatistics(ctx context.Context, filter goldfish.StatsFilter
 	return stats, nil
 }
 
-// Helper functions for converting to nullable pointers
-//
-//go:fix inline
-func int64Ptr(v int64) *int64 {
-	return new(v)
-}
-
-//go:fix inline
-func intPtr(v int) *int {
-	return new(v)
-}
-
 func strPtr(s string) *string {
 	if s == "" {
 		return nil
