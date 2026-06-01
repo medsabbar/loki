@@ -373,7 +373,7 @@ func mkPush(start time.Time, totalSize int) (*logproto.PushRequest, int) {
 	}
 	totalStreams := min(500, totalSize)
 
-	for i := 0; i < totalStreams; i++ {
+	for i := range totalStreams {
 		req.Streams = append(req.Streams, logproto.Stream{
 			Labels: fmt.Sprintf(`{foo="bar",i="%d"}`, i),
 		})

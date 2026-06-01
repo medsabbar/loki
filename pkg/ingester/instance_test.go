@@ -598,7 +598,7 @@ func Benchmark_OnceSwitch(b *testing.B) {
 	for n := 0; n < b.N; n++ {
 		x := &OnceSwitch{}
 		var wg sync.WaitGroup
-		for i := 0; i < threads; i++ {
+		for range threads {
 			wg.Go(func() {
 				for range 1000 {
 					x.Trigger()
