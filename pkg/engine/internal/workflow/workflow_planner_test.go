@@ -1279,7 +1279,9 @@ func (m *timeoutMockCache) Fetch(ctx context.Context, keys []string) (found []st
 }
 
 // ptr returns a pointer to v. Used to set optional test-case fields inline.
-func ptr[T any](v T) *T { return &v }
+//
+//go:fix inline
+func ptr[T any](v T) *T { return new(v) }
 
 // emptyResultPayload returns a zero-length buffer which is treated as an empty cached result.
 func emptyResultPayload() []byte { return []byte{} }
