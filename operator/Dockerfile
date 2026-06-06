@@ -1,5 +1,5 @@
 # Build the manager binary
-FROM golang:1.26.3 as builder
+FROM golang:1.26.4@sha256:68cb6d68bed024785b69195b89af7ac7a444f27791435f98647edff595aa0479 as builder
 
 WORKDIR /workspace
 # Copy the Go Modules manifests
